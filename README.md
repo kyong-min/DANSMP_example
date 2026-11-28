@@ -1,40 +1,67 @@
-# Stock Movement Prediction Based on Bi-typed and Hybrid-relational Market Knowledge Graph via Dual Attention Networks
+# DANSMP 실행 가이드
 
-## Requirement Environment
-- Python 3.6.13
-- Pytorch 1.7.1
-- Geometric 1.7.2
+주가 등락 예측 모델입니다. 아래 순서대로 따라하면 실행할 수 있습니다.
 
-## Run
-```sh
-$ python main1.py
+---
+
+## 1. 사전 준비
+
+**Python**이 설치되어 있어야 합니다. 없다면 [Anaconda](https://www.anaconda.com/download) 설치를 권장합니다.
+
+---
+
+## 2. 필요한 패키지 설치
+
+명령 프롬프트(CMD)를 열고 아래 명령어를 붙여넣고 Enter를 누릅니다.
+
 ```
-- Make sure that the GPU is used to reproduce our experiments.
+pip install torch torch-geometric scipy scikit-learn
+```
 
-## Data
-The two datasets for SMP with their folder names are given below.
-- CSI100E 
-- CSI300E.
+---
 
-### Selected Stock
-- The selected stocks in CSI100E and CSI300E can be found at ./raw_data/100E/stocks.txt and ./raw_data/100E/stocks.txt,respectively
- 
-### Transcational Data
-- Due to The raw transcational data are about 1.1Gb and the limited space, a small part of the data is given. more data and preprocess code will be released soon.
+## 3. 폴더로 이동
 
-- A part of transcational data can be found at ./raw_data/100E/historical price.xlsx and ./raw_data/300E/historical price.xlsx.
-### Sentiment Indicators
-- Due to the limited space and news data are about 2.3Gb, a small part of the data is given. more data and preprocess code will be released soon.  
+이 프로젝트 폴더 경로로 이동합니다. 예시:
 
-- A part of financial news data can be found at ./raw_data/100E/financial news.xlsx and ./raw_data/300E/financial news.xlsx.
+```
+cd C:\Users\본인이름\Desktop\DANSMP
+```
 
-- The finance-oriented sentiment dictionary (found at ./raw_data/sentiment_dictionary) is used to extract sentiment from financial news.
-### inter-class relations
-- The inter-class relations data can be found at ./raw_data/100E/inter-class and ./raw_data/300E/inter-class. 
+---
 
+## 4. 실행
 
-### intra-class Relations
-- The intra-class relations can be found at ./raw_data/100E/intra-class and ./raw_data/300E/intra-class.
+### 테스트 실행 (빠름, 2 에포크만)
 
-## Contact
-duhmfcc@gmail.com
+```
+python main1.py --max-epoch 2
+```
+
+### 정식 실행 (느림, 400 에포크)
+
+```
+python main1.py
+```
+
+---
+
+## 5. 실행 중 출력 예시
+
+```
+cpu
+loading dataset
+epoch0, train_loss0.6942, eval_auc0.5095, eval_acc0.5468, test_auc0.5238, test_acc0.5255
+epoch1, train_loss0.6917, eval_auc0.5102, eval_acc0.5192, test_auc0.5203, test_acc0.5266
+```
+
+- `train_loss`: 낮을수록 학습이 잘 되고 있다는 의미
+- `eval_auc` / `test_auc`: 높을수록 예측 성능이 좋음 (최대 1.0)
+- 학습된 모델은 `SavedModels/` 폴더에 자동 저장됩니다.
+
+---
+
+## 참고
+
+- GPU(CUDA)가 있으면 자동으로 GPU를 사용하고, 없으면 CPU로 실행됩니다.
+- 노트북 CPU 환경에서 400 에포크 전체 학습은 수 시간이 걸릴 수 있습니다.
