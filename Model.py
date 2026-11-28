@@ -59,20 +59,20 @@ class GraphCNN(nn.Module):
             edge_index1 += edge_list[eg]
         ##considering the implicit relation
         edge_index1=torch.LongTensor(edge_index1).transpose(0,1)
-        edge_index1=edge_index1.cuda(device=device1)
+        edge_index1=edge_index1.to(device1)
         row,col=edge_index1.cpu()
         cc=torch.ones(row.shape[0]).cpu()
         d=1-(sp.coo_matrix((cc, (row, col)), shape=(self.num_stock, self.num_stock))).toarray()
         d[d<1]=0
-        c = torch.from_numpy(d).cuda()
+        c = torch.from_numpy(d).to(device1)
         c_adj= self.attentions(x_s, c)
         edge_index+=c_adj.tolist()
         company_list=c_adj.tolist()
         edge_type+=[torch.ones(len(company_list)) * 4]
-        edge_type = torch.cat(edge_type, dim=0).cuda(device=device1)
+        edge_type = torch.cat(edge_type, dim=0).to(device1)
 
 
-        c_graph=[x_s,torch.LongTensor(edge_index).transpose(0,1).cuda(device=device1),edge_type]
+        c_graph=[x_s,torch.LongTensor(edge_index).transpose(0,1).to(device1),edge_type]
         edge_index=[]
         edge_dict={}
         edge_type=[]
@@ -82,8 +82,8 @@ class GraphCNN(nn.Module):
                 edge_dict[eg] = len(edge_dict)
             edge_index += edge_list[eg]
             edge_type += [torch.ones(len(edge_list[eg])) * edge_dict[eg]]
-        edge_type=torch.cat(edge_type,dim=0).cuda(device=device1)
-        t_graph=[torch.LongTensor(edge_index).transpose(0,1).cuda(device=device1),edge_type]
+        edge_type=torch.cat(edge_type,dim=0).to(device1)
+        t_graph=[torch.LongTensor(edge_index).transpose(0,1).to(device1),edge_type]
         edge_index=[]
         edge_dict={}
         edge_type=[]
@@ -93,8 +93,8 @@ class GraphCNN(nn.Module):
                 edge_dict[eg] = len(edge_dict)
             edge_index += edge_list[eg]
             edge_type += [torch.ones(len(edge_list[eg])) * edge_dict[eg]]
-        edge_type=torch.cat(edge_type,dim=0).cuda(device=device1)
-        p_graph=[x,torch.LongTensor(edge_index).transpose(0,1).cuda(device=device1),edge_type]
+        edge_type=torch.cat(edge_type,dim=0).to(device1)
+        p_graph=[x,torch.LongTensor(edge_index).transpose(0,1).to(device1),edge_type]
         x = F.dropout(x, self.dropout, training=self.training)
         x_c,x_p=self.gcs(c_graph,p_graph,t_graph)
         x_0 = torch.cat([x_s, x_c], dim=1)

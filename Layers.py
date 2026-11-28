@@ -220,11 +220,11 @@ class RSMPConv(MessagePassing):
         beta=[]
         for i in edg_list:
             beta+=[F.leaky_relu(out_list[i]@self.q_trans,self.negative_slope).sum(0)]
-        overall_beta=F.softmax(torch.FloatTensor(beta),dim=0)
+        overall_beta=F.softmax(torch.stack(beta).squeeze(),dim=0)
         res=0
         for i in edg_list:
             res+=out_list[i]*overall_beta[i]
-        
+
         final_weight=torch.sigmoid(self.skip)
         res = self.norm(F.gelu(res) * (final_weight) + x* (1 - final_weight))
 
@@ -284,7 +284,7 @@ class HetGATConv(MessagePassing):
         beta=[]
         for i in edg_list:
             beta+=[F.leaky_relu(out_list[i]@self.q_trans,self.negative_slope).sum(0)]
-        overall_beta=F.softmax(torch.FloatTensor(beta),dim=0)
+        overall_beta=F.softmax(torch.stack(beta).squeeze(),dim=0)
         res=0
         for i in range(len(edg_list)):
             res+=out_list[i]*overall_beta[i]

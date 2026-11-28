@@ -46,15 +46,15 @@ parser.add_argument('--save', type=bool, default=True,
 ##note that:if you want to run this code on CSI300E,you should change all the path of data
 
 def load_dataset(device1):
-    with open('./data/x_num_standard.pkl', 'rb') as handle:
+    with open('./data/CSI100E/x_num_standard.pkl', 'rb') as handle:
         markets = pickle.load(handle)
-    with open('./data/y_1.pkl', 'rb') as handle:
+    with open('./data/CSI100E/y_1.pkl', 'rb') as handle:
         y_load = pickle.load(handle)
-    with open('./data/x_newtext.pkl', 'rb') as handle:
+    with open('./data/CSI100E/x_newtext.pkl', 'rb') as handle:
         stock_sentiments = pickle.load(handle)
-    with open('./data/edge_new.pkl', 'rb') as handle:
+    with open('./data/CSI100E/edge_new.pkl', 'rb') as handle:
         edge_list=pickle.load(handle)
-    with open('./data/interactive.pkl', 'rb') as handle:##the information of executives working in the company
+    with open('./data/CSI100E/interactive.pkl', 'rb') as handle:##the information of executives working in the company
         interactive_metric=pickle.load(handle)
 
     markets = markets.astype(np.float64)
@@ -110,8 +110,10 @@ def evaluate(model, x_eval, x_sentiment_eval, y_eval,edge_list,device1):
 
 if __name__=="__main__":
     args = parser.parse_args()
-    device1 = "cuda:" + args.device
-    device1=device1
+    if torch.cuda.is_available():
+        device1 = "cuda:" + args.device
+    else:
+        device1 = "cpu"
     print(device1)
     criterion = torch.nn.NLLLoss()
     set_seed(1021)
@@ -153,13 +155,14 @@ if __name__=="__main__":
     model = GraphCNN(num_stock=NUM_STOCK, d_market = D_MARKET,d_news= D_NEWS,out_c=2,
                       d_hidden = D_MARKET*2, hidn_rnn = hidn_rnn, hid_c= hidn_att, n_heads=N_heads,dropout = args.dropout,t_mix = t_mix)
 
-    model.cuda(device=device1)
+    model.to(device1)
 
     model.to(torch.double)
     optimizer = optim.Adam(model.parameters(), lr= args.lr, weight_decay=args.weight_constraint)
 
 
 
+    os.makedirs('./SavedModels', exist_ok=True)
     #train
     while epoch < MAX_EPOCH:
         train_loss= train(model, x_train,x_sentiment_train, y_train,edge_list,inter_metric,device1)
