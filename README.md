@@ -15,7 +15,7 @@
 명령 프롬프트(CMD)를 열고 아래 명령어를 붙여넣고 Enter를 누릅니다.
 
 ```
-pip install torch torch-geometric scipy scikit-learn
+pip install -r requirements.txt
 ```
 
 ---
