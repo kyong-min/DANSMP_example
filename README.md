@@ -79,3 +79,11 @@ epoch1, train_loss0.6917, eval_auc0.5102, eval_acc0.5192, test_auc0.5203, test_a
 
 - GPU(CUDA)가 있으면 자동으로 GPU를 사용하고, 없으면 CPU로 실행됩니다.
 - 노트북 CPU 환경에서 400 에포크 전체 학습은 수 시간이 걸릴 수 있습니다.
+
+---
+
+## 출처 및 라이선스
+
+- 이 레포는 DANSMP 논문 *Stock Movement Prediction Based on Bi-typed and Hybrid-relational Market Knowledge Graph via Dual Attention Networks*의 공개 구현을 실행해 보기 위한 예제입니다.
+- 원본 코드와 데이터는 trytodoit227의 구현이며 MIT 라이선스를 따릅니다 (`LICENSE` 참고).
+- 데이터 구성(CSI100E, CSI300E)에 대한 설명은 [`data/README1.md`](data/README1.md)에 있습니다.
