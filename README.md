@@ -44,6 +44,20 @@ python main1.py --max-epoch 2
 python main1.py
 ```
 
+### 주요 실행 옵션
+
+| 옵션 | 기본값 | 설명 |
+|---|---|---|
+| `--max-epoch` | 400 | 최대 학습 에포크 수 |
+| `--wait-epoch` | 30 | 성능 개선이 없을 때 기다리는 에포크 수 (조기 종료) |
+| `--lr` | 8e-4 | 학습률 |
+| `--dropout` | 0.3 | 드롭아웃 비율 |
+| `--rnn-length` | 20 | 입력으로 쓰는 과거 거래일 수 |
+| `--heads-att` | 2 | 어텐션 헤드 수 |
+| `--device` | 0 | 사용할 GPU 번호 |
+
+예: `python main1.py --max-epoch 50 --lr 1e-3`
+
 ---
 
 ## 5. 실행 중 출력 예시
